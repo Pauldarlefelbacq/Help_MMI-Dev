@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap');
+
+@theme {
+    /* Couleurs */
+    --color-background: #F8F7FC;
+    --color-violet: #5F33E1;
+    --color-prune: #302441;
+    --color-white: #FFFFFF;
+
+    /* Shades of violet ;) */
+    --color-violet-700: #4520B8;
+    --color-violet-400: #7B57F5;
+    --color-violet-100: #EAE3FF;
+    --color-violet-50: #F3EFFF;
+
+    /* Couleurs thèmes (2 par 2) #garderie */
+    --color-mint-strong: #14935F;
+    --color-mint-weak: #D4F7EA;
+
+    --color-yellow-strong: #A86E00;
+    --color-yellow-weak: #FFF2C6;
+
+    --color-corail-strong: #D63A2F;
+    --color-corail-weak: #FFE1DE;
+
+
+    /* Typos */
+    --font-lexand: "Lexend Deca", sans-serif;
+
+    /* radius (on fait les choses bien) */
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 20px;
+    --radius-xl: 28px;
+
+    /* spacing (pas sur mais bon) */
+    --spacing-1: 4px;
+    --spacing-2: 8px;
+    --spacing-3: 12px;
+    --spacing-4: 16px;
+    --spacing-5: 24px;
+    --spacing-6: 32px;
+}
+
+@layer base {
+    *{
+        font-family: var(--font-lexand);
+    }
+
+    .title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 2.875rem;
+    }
+
+    h1 {
+        font-size: 1.625rem;
+        font-weight: 800;
+        line-height: 2rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        font-weight: bold;
+        line-height: 1.625rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.375rem;
+    }
+
+    p {
+        font-size: 0.938rem;
+        font-weight: 400;
+        line-height: 1.375rem;
+    }
+
+    .body {
+        font-size: 0.813rem;
+        font-weight: 400;
+        line-height: 1.125rem;
+    }
+
+    button {
+        font-size: 0.938rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        color: var(--color-violet);
+    }
+
+    a {
+        font-size: 0.813rem;
+        font-weight: 600;
+        line-height: 1.125rem;
+        text-decoration: underline;
+        color: var(--color-violet);
+    }
+    a:hover {
+        text-decoration: none;
+        color: var(--color-violet);
+    }
+}
