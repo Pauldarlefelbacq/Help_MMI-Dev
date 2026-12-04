@@ -33,7 +33,7 @@ async function onSubmit() {
         // Redirection uniquement vers une route interne
         const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') && !route.query.redirect.startsWith('//')
             ? route.query.redirect
-            : '/'
+            : '/profil'
         await navigateTo(redirect, { replace: true })
     }
     catch (err) {

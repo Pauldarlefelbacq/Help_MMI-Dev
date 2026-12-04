@@ -105,7 +105,7 @@ async function onSubmitStep2() {
     // Compte créé : on ouvre la session. En cas d'échec, l'utilisateur se connecte manuellement.
     try {
         await login(credentials)
-        await navigateTo('/', { replace: true })
+        await navigateTo('/profil', { replace: true })
     }
     catch {
         await navigateTo({ path: '/auth/login', query: { registered: '1' } }, { replace: true })
