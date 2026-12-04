@@ -46,35 +46,6 @@ for (const key of Object.keys(form) as Field[]) {
     watch(() => form[key], () => delete errors[key])
 }
 
-const annees: { value: RegisterRequest['anneeEtude'], label: string, description: string }[] = [
-    { value: 1, label: 'BUT 1', description: 'S1–S2' },
-    { value: 2, label: 'BUT 2', description: 'S3–S4' },
-    { value: 3, label: 'BUT 3', description: 'S5–S6' },
-]
-const specialites = [
-    { value: 'Création numérique', description: 'Design graphique, motion, 3D et audiovisuel.' },
-    { value: 'Développement web & dispositifs interactifs', description: 'Sites, applications et expériences interactives.' },
-    { value: 'Stratégie de com & design d’expérience', description: 'Expérience utilisateur et communication digitale.' },
-]
-const situations = [
-    'Boursier·e',
-    'Alternant·e',
-    'Étudiant·e international·e',
-    'En situation de handicap',
-    'Je travaille à côté',
-    'Je vis seul·e',
-]
-const besoins = [
-    { value: 'logement', label: 'Trouver ou payer un logement', icon: '/icons/besoins/logement.svg' },
-    { value: 'finances', label: 'Financer mes études', icon: '/icons/besoins/finances.svg' },
-    { value: 'sante', label: 'Me soigner', icon: '/icons/besoins/sante.svg' },
-    { value: 'stress', label: 'Gérer mon stress', icon: '/icons/besoins/stress.svg' },
-    { value: 'deplacement', label: 'Me déplacer', icon: '/icons/besoins/deplacement.svg' },
-    { value: 'stage', label: 'Stage ou alternance', icon: '/icons/besoins/stage.svg' },
-    { value: 'campus', label: 'M’intégrer au campus', icon: '/icons/besoins/campus.svg' },
-    { value: 'urgence', label: 'J’ai une urgence', icon: '/icons/besoins/urgence.svg' },
-]
-
 // La spécialité se choisit à partir du BUT 2 (S3)
 const showSpecialite = computed(() => (form.anneeEtude ?? 0) >= 2)
 watch(showSpecialite, (visible) => {
@@ -280,12 +251,7 @@ async function onSubmitBesoins(passer: boolean) {
             />
         </div>
 
-        <ul class="flex w-full flex-col gap-2 rounded-l bg-mint-weak p-4">
-            <li v-for="engagement in ['Jamais vendues ni partagées à des fins commerciales', 'Hébergées dans l’Union européenne', 'Supprimables en un clic depuis ton profil']" :key="engagement" class="body flex gap-[10px] text-prune">
-                <img src="/icons/valider-menthe.svg" alt="" class="size-4 shrink-0">
-                {{ engagement }}
-            </li>
-        </ul>
+        <LayoutBaseCheckList :items="ENGAGEMENTS" />
 
         <LayoutBaseButton arrow @click="onSubmitDonnees(false)">Accepter et continuer</LayoutBaseButton>
         <LayoutBaseButton variant="secondary" @click="onSubmitDonnees(true)">Seulement l’essentiel</LayoutBaseButton>
@@ -302,7 +268,7 @@ async function onSubmitBesoins(passer: boolean) {
             </legend>
             <div class="flex gap-2">
                 <FormRadioCard
-                    v-for="annee in annees"
+                    v-for="annee in ANNEES"
                     :key="annee.value"
                     v-model="form.anneeEtude"
                     name="anneeEtude"
@@ -321,7 +287,7 @@ async function onSubmitBesoins(passer: boolean) {
                 <span class="body text-gris-600">Le parcours que tu suis depuis le S3.</span>
             </legend>
             <FormRadioCard
-                v-for="specialite in specialites"
+                v-for="specialite in SPECIALITES"
                 :key="specialite.value"
                 v-model="form.specialite"
                 name="specialite"
@@ -363,7 +329,7 @@ async function onSubmitBesoins(passer: boolean) {
             </legend>
             <div class="flex flex-wrap gap-2">
                 <FormChip
-                    v-for="situation in situations"
+                    v-for="situation in SITUATIONS"
                     :key="situation"
                     v-model="local.situation"
                     name="situation"
@@ -387,7 +353,7 @@ async function onSubmitBesoins(passer: boolean) {
             </legend>
             <div class="grid grid-cols-2 gap-[10px]">
                 <FormCheckCard
-                    v-for="besoin in besoins"
+                    v-for="besoin in BESOINS"
                     :key="besoin.value"
                     v-model="local.besoins"
                     name="besoins"

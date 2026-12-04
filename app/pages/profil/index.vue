@@ -1,31 +1,38 @@
 <script setup lang="ts">
-import type { Iut } from '~/types/types'
+import type { Iut, PageTextContent, Sponsorship } from '~/types/types'
 
-useSeoMeta({ title: 'Mon profil · HelpMMI' })
+useSeoMeta({ title: 'Mon espace · HelpMMI' })
 
 const api = useApi()
 const { user, logout } = useAuth()
+const preferences = usePreferences()
 
-// Nom de l'IUT (le profil ne contient que son identifiant)
-const { data: iut } = await useAsyncData(
-    'profil-iut',
-    () => user.value?.idIut ? api<Iut>(`/api/iuts/${user.value.idIut}`) : Promise.resolve(null),
-    { watch: [() => user.value?.idIut] },
-)
+// Données réelles de l'API : IUT, nombre de favoris, parrainages
+const [{ data: iut }, { data: favoris }, { data: parrainages }] = await Promise.all([
+    useAsyncData('profil-iut', () =>
+        user.value?.idIut ? api<Iut>(`/api/iuts/${user.value.idIut}`) : Promise.resolve(null),
+    { watch: [() => user.value?.idIut] }),
+    useAsyncData('profil-favoris', () => api<PageTextContent>('/api/me/favoris', { query: { pageSize: 1 } })),
+    useAsyncData('profil-parrainages', () => api<Sponsorship[]>('/api/me/parrainages')),
+])
 
-const items = computed(() => {
+const badges = computed(() => {
     if (!user.value) return []
-    const u = user.value
-    return [
-        { label: 'Email', value: u.mail },
-        { label: 'Année d’étude', value: [1, 2, 3].includes(u.anneeEtude) ? `BUT ${u.anneeEtude}` : 'Non renseignée' },
-        { label: 'Spécialité', value: u.specialite ?? 'Non renseignée' },
-        { label: 'IUT', value: iut.value?.nom ?? 'Non renseigné' },
-        {
-            label: 'Membre depuis le',
-            value: new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(u.dateCreation)),
-        },
-    ]
+    const list = [anneeLabel(user.value.anneeEtude), iut.value?.nom, user.value.isAdmin ? 'Admin' : null]
+    // La situation n'est affichée que si l'étudiant·e a accepté les aides personnalisées
+    if (preferences.value.aidesPersonnalisees) list.push(...preferences.value.situation)
+    return list.filter((badge): badge is string => Boolean(badge))
+})
+
+const stats = computed(() => [
+    { value: favoris.value?.total ?? '–', label: 'Favoris', to: '/favoris' },
+    { value: parrainages.value?.length ?? '–', label: 'Parrainages', to: '/parrainage' },
+    { value: preferences.value.besoins.length, label: 'Besoins', to: '/profil/besoins' },
+])
+
+const besoinsDescription = computed(() => {
+    const count = preferences.value.besoins.length
+    return count ? `${count} sélectionné${count > 1 ? 's' : ''} · Refaire le questionnaire` : 'Refaire le questionnaire'
 })
 
 const logoutError = ref('')
@@ -36,7 +43,7 @@ async function onLogout() {
     loggingOut.value = true
     try {
         await logout()
-        await navigateTo('/auth/login', { replace: true })
+        await navigateTo('/auth/bienvenue', { replace: true })
     }
     catch (err) {
         logoutError.value = parseApiError(err).message
@@ -48,22 +55,51 @@ async function onLogout() {
 </script>
 
 <template>
-    <LayoutHeader title="Mon profil" />
-
     <template v-if="user">
-        <LayoutBaseIntroCard
-            :eyebrow="user.isAdmin ? 'Administrateur·rice' : 'Ton espace'"
-            :title="`${user.prenom} ${user.nom}`"
-            text="Retrouve ici les informations de ton compte."
-            image="/images/etudiante-casque.png"
+        <ProfilHero
+            title="Mon espace"
+            :initials="initiales(user)"
+            :name="`${user.prenom} ${user.nom}`"
+            :email="user.mail"
+            :badges="badges"
+            settings-to="/profil/informations"
         />
 
-        <LayoutBaseInfoList :items="items" />
+        <div class="flex flex-col gap-[18px] pt-1">
+            <LayoutBaseStatCard :items="stats" />
 
-        <FormAlert v-if="logoutError">{{ logoutError }}</FormAlert>
+            <LayoutBaseMenuGroup title="Mon compte">
+                <LayoutBaseMenuItem to="/profil/informations" icon="/icons/menu/profil.svg" label="Mes informations" description="Année, spécialité, site, situation" />
+                <LayoutBaseMenuItem to="/profil/besoins" icon="/icons/menu/etoile.svg" label="Mes besoins" :description="besoinsDescription" />
+                <LayoutBaseMenuItem to="/favoris" icon="/icons/menu/telecharger.svg" label="Mes favoris" description="Fiches et contacts enregistrés" />
+                <LayoutBaseMenuItem to="/checklists" icon="/icons/menu/valider.svg" tone="mint" label="Mes check-lists" description="Rentrée, logement, stage…" />
+                <LayoutBaseMenuItem to="/parrainage" icon="/icons/menu/mail.svg" label="Parrainage MMI" description="Trouver un parrain ou en devenir un" />
+            </LayoutBaseMenuGroup>
 
-        <LayoutBaseButton variant="secondary" :loading="loggingOut" @click="onLogout">
-            Se déconnecter
-        </LayoutBaseButton>
+            <LayoutBaseMenuGroup title="Préférences">
+                <LayoutBaseMenuItem to="/notifications" icon="/icons/menu/cloche.svg" tone="yellow" label="Notifications" :description="preferences.notifications ? 'Activées' : 'Désactivées'" />
+                <LayoutBaseMenuItem to="/profil/accessibilite" icon="/icons/menu/livret.svg" tone="mint" label="Accessibilité & lecture" :description="preferences.lectureFacilitee ? 'Lecture facilitée activée' : 'Lecture facilitée, taille du texte'" />
+                <LayoutBaseMenuItem to="/profil/donnees" icon="/icons/menu/bouclier.svg" tone="mint" label="Mes données & confidentialité" description="Tes choix RGPD, export, effacement" />
+            </LayoutBaseMenuGroup>
+
+            <LayoutBaseMenuGroup title="Aide">
+                <LayoutBaseMenuItem to="/faq" icon="/icons/menu/question.svg" label="Aide & FAQ" />
+                <LayoutBaseMenuItem to="/faq/poser-une-question" icon="/icons/menu/signaler.svg" tone="corail" label="Poser une question à l’équipe" />
+            </LayoutBaseMenuGroup>
+
+            <FormAlert v-if="logoutError">{{ logoutError }}</FormAlert>
+
+            <button
+                type="button"
+                class="body mx-auto flex cursor-pointer items-center gap-2 font-semibold text-corail-strong hover:underline disabled:opacity-60"
+                :disabled="loggingOut"
+                :aria-busy="loggingOut || undefined"
+                @click="onLogout"
+            >
+                {{ loggingOut ? 'Déconnexion…' : 'Se déconnecter' }}
+            </button>
+
+            <p class="text-center text-xs font-semibold text-gris-600">HelpMMI · v1.0 · Projet BUT MMI</p>
+        </div>
     </template>
 </template>
