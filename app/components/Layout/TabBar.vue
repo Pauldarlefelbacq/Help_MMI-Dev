@@ -17,14 +17,14 @@ function isActive(to: string) {
 <template>
     <nav
         aria-label="Navigation principale"
-        class="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[402px] justify-between rounded-t-l bg-white px-[18px] pb-6 pt-[10px] shadow-[0_-4px_10px_rgba(48,36,65,0.08)]"
+        class="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-[402px] justify-between gap-1 rounded-t-l bg-white px-3 pb-6 pt-[10px] shadow-[0_-4px_10px_rgba(48,36,65,0.08)]"
     >
         <NuxtLink
             v-for="tab in tabs"
             :key="tab.to"
             :to="tab.to"
             :aria-current="isActive(tab.to) ? 'page' : undefined"
-            class="flex flex-col items-center gap-1 rounded-m px-3 py-[6px] no-underline focus-visible:outline-2 focus-visible:outline-violet"
+            class="flex min-w-0 flex-1 flex-col items-center gap-1 rounded-m px-1 py-[6px] text-center no-underline focus-visible:outline-2 focus-visible:outline-violet"
             :class="isActive(tab.to) ? 'bg-violet-50 text-violet' : 'text-gris-600 hover:text-violet'"
         >
             <!-- Masque CSS : l'icône prend la couleur du texte (actif / inactif) -->

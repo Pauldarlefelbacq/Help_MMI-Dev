@@ -30,6 +30,19 @@ const stats = computed(() => [
     { value: preferences.value.besoins.length, label: 'Besoins', to: '/profil/besoins' },
 ])
 
+const accessibiliteDescription = computed(() => {
+    const p = preferences.value
+    const actives = [
+        p.tailleTexte !== 100 && `texte ${p.tailleTexte} %`,
+        p.lectureFacilitee && 'lecture facilitée',
+        p.contrasteRenforce && 'contraste',
+        p.lectureVoixHaute && 'voix haute',
+        p.reduireAnimations && 'animations réduites',
+        p.police !== 'lexend' && (p.police === 'systeme' ? 'police système' : 'OpenDyslexic'),
+    ].filter(Boolean)
+    return actives.length ? actives.join(' · ') : 'Taille du texte, contraste, lecture'
+})
+
 const besoinsDescription = computed(() => {
     const count = preferences.value.besoins.length
     return count ? `${count} sélectionné${count > 1 ? 's' : ''} · Refaire le questionnaire` : 'Refaire le questionnaire'
@@ -78,7 +91,7 @@ async function onLogout() {
 
             <LayoutBaseMenuGroup title="Préférences">
                 <LayoutBaseMenuItem to="/notifications" icon="/icons/menu/cloche.svg" tone="yellow" label="Notifications" :description="preferences.notifications ? 'Activées' : 'Désactivées'" />
-                <LayoutBaseMenuItem to="/profil/accessibilite" icon="/icons/menu/livret.svg" tone="mint" label="Accessibilité & lecture" :description="preferences.lectureFacilitee ? 'Lecture facilitée activée' : 'Lecture facilitée, taille du texte'" />
+                <LayoutBaseMenuItem to="/profil/accessibilite" icon="/icons/menu/livret.svg" tone="mint" label="Accessibilité & lecture" :description="accessibiliteDescription" />
                 <LayoutBaseMenuItem to="/profil/donnees" icon="/icons/menu/bouclier.svg" tone="mint" label="Mes données & confidentialité" description="Tes choix RGPD, export, effacement" />
             </LayoutBaseMenuGroup>
 

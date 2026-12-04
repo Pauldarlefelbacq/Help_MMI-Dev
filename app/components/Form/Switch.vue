@@ -29,7 +29,7 @@ const id = useId()
             :aria-checked="model"
             :aria-labelledby="`${id}-label`"
             :aria-describedby="description ? `${id}-desc` : undefined"
-            class="relative h-7 w-[46px] shrink-0 cursor-pointer rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+            class="relative h-[28px] w-[46px] shrink-0 cursor-pointer rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
             :class="model ? 'bg-violet' : 'bg-gris-300'"
             @click="model = !model"
         >

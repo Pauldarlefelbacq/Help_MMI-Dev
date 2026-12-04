@@ -9,6 +9,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook('app:suspense:resolve', () => {
     if (loaded) return
     loaded = true
+
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) preferences.value = { ...defaultPreferences(), ...JSON.parse(saved) }
@@ -26,9 +27,16 @@ export default defineNuxtPlugin((nuxtApp) => {
       }
     }, { deep: true })
 
-    // Lecture facilitée : agrandit et espace le texte sur toute l'app.
-    watch(() => preferences.value.lectureFacilitee, (active) => {
-      document.documentElement.classList.toggle('lecture-facilitee', active)
-    }, { immediate: true })
+    // Accessibilité : chaque réglage active une classe sur <html> (styles dans main.css).
+    watchEffect(() => {
+      const p = preferences.value
+      const html = document.documentElement
+      html.classList.toggle('lecture-facilitee', p.lectureFacilitee)
+      html.classList.toggle('contraste-renforce', p.contrasteRenforce)
+      html.classList.toggle('reduire-animations', p.reduireAnimations)
+      html.classList.toggle('police-systeme', p.police === 'systeme')
+      html.classList.toggle('police-opendyslexic', p.police === 'opendyslexic')
+      html.style.fontSize = p.tailleTexte === 100 ? '' : `${p.tailleTexte}%`
+    })
   })
 })
