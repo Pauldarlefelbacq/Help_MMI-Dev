@@ -8,6 +8,8 @@ export type TextContent = S['schemas']['TextContent']
 export type FaqComment = S['schemas']['FaqComment']
 export type Sponsorship = S['schemas']['Sponsorship']
 export type Report = S['schemas']['Report']
+export type Aide = S['schemas']['Aid']
+export type AideEtapes = S['schemas']['AidStep']
 
 export type PageIut = S['schemas']['PageIut']
 export type PageTextContent = S['schemas']['PageTextContent']

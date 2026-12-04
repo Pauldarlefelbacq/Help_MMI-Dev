@@ -7,7 +7,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "type": "npx openapi-typescript https://helpmmi-api.pauldarlef.fr/api/openapi.json -o app/types/schema.d.ts"
   },
   "dependencies": {
     "@nuxtjs/tailwindcss": "^6.14.0",

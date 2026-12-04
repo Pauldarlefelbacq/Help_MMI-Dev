@@ -158,10 +158,7 @@ export interface paths {
         /** Lister les catégories de contenu */
         get: operations["listCategories"];
         put?: never;
-        /**
-         * Créer une catégorie globale
-         * @description Les catégories sont globales, car le schéma de base de données ne contient pas de colonne IUT dans CategorieContenu.
-         */
+        /** Créer une catégorie de contenu pour l'IUT de l'administrateur */
         post: operations["createCategory"];
         delete?: never;
         options?: never;
@@ -173,17 +170,184 @@ export interface paths {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
             cookie?: never;
         };
         get?: never;
         put?: never;
         post?: never;
-        delete?: never;
+        /** Supprimer une catégorie de contenu inutilisée */
+        delete: operations["deleteCategory"];
         options?: never;
         head?: never;
         /** Renommer une catégorie */
         patch: operations["updateCategory"];
+        trace?: never;
+    };
+    "/api/iuts/{id}/contact-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lister les catégories de contact d'un IUT */
+        get: operations["listContactCategories"];
+        put?: never;
+        /** Créer une catégorie de contact pour l'IUT */
+        post: operations["createContactCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/contact-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer une catégorie de contact inutilisée */
+        delete: operations["deleteContactCategory"];
+        options?: never;
+        head?: never;
+        /** Renommer une catégorie de contact */
+        patch: operations["updateContactCategory"];
+        trace?: never;
+    };
+    "/api/iuts/{id}/aid-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lister les catégories d'aide d'un IUT */
+        get: operations["listAidCategories"];
+        put?: never;
+        /** Créer une catégorie d'aide pour l'IUT */
+        post: operations["createAidCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/aid-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer une catégorie d'aide inutilisée */
+        delete: operations["deleteAidCategory"];
+        options?: never;
+        head?: never;
+        /** Renommer une catégorie d'aide */
+        patch: operations["updateAidCategory"];
+        trace?: never;
+    };
+    "/api/aides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lister les aides */
+        get: operations["listAids"];
+        put?: never;
+        /** Créer une aide pour l'IUT de l'administrateur */
+        post: operations["createAid"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/aides/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** Obtenir une aide et ses étapes */
+        get: operations["getAid"];
+        put?: never;
+        post?: never;
+        /** Supprimer une aide de l'IUT de l'administrateur */
+        delete: operations["deleteAid"];
+        options?: never;
+        head?: never;
+        /** Modifier une aide de l'IUT de l'administrateur */
+        patch: operations["updateAid"];
+        trace?: never;
+    };
+    "/api/aides/{id}/etapes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /** Lister les étapes d'une aide */
+        get: operations["listAidSteps"];
+        put?: never;
+        /**
+         * Ajouter une étape à une aide
+         * @description L'ordre suivant est attribué automatiquement pour cette aide.
+         */
+        post: operations["createAidStep"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/etapes-aides/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprimer une étape */
+        delete: operations["deleteAidStep"];
+        options?: never;
+        head?: never;
+        /** Modifier le contenu ou l'ordre d'une étape */
+        patch: operations["updateAidStep"];
         trace?: never;
     };
     "/api/contenus": {
@@ -491,10 +655,12 @@ export interface components {
             lat: number | null;
             lng: number | null;
             idIut: number | null;
+            idCategorie: number;
         };
         Category: {
             id: number;
             label: string;
+            idIut: number | null;
         };
         TextContent: {
             id: number;
@@ -532,6 +698,26 @@ export interface components {
             statut: boolean;
             idContenuTextuel: number;
         };
+        AidStep: {
+            id: number;
+            ordre: number;
+            contenu: string;
+            idAide: number;
+        };
+        Aid: {
+            id: number;
+            nom: string;
+            organisme: string;
+            pourQui: string;
+            delai: string;
+            montant: string;
+            aSavoir: string | null;
+            lienAide: string | null;
+            idCategorie: number;
+            idContact: number | null;
+            idIut: number;
+            etapes: components["schemas"]["AidStep"][];
+        };
         PageIut: {
             items: components["schemas"]["Iut"][];
             page: number;
@@ -555,6 +741,13 @@ export interface components {
         };
         PageReport: {
             items: components["schemas"]["Report"][];
+            page: number;
+            pageSize: number;
+            total: number;
+            totalPages: number;
+        };
+        PageAid: {
+            items: components["schemas"]["Aid"][];
             page: number;
             pageSize: number;
             total: number;
@@ -586,6 +779,7 @@ export interface components {
             telephone?: number | null;
             lat?: number | null;
             lng?: number | null;
+            idCategorie: number;
         };
         ContactPatch: {
             service?: string;
@@ -596,9 +790,39 @@ export interface components {
             telephone?: number | null;
             lat?: number | null;
             lng?: number | null;
+            idCategorie?: number;
         };
         CategoryWrite: {
             label: string;
+        };
+        AidCreate: {
+            nom: string;
+            organisme: string;
+            pourQui: string;
+            delai: string;
+            montant: string;
+            aSavoir?: string | null;
+            lienAide?: string | null;
+            idCategorie: number;
+            idContact?: number | null;
+        };
+        AidPatch: {
+            nom?: string;
+            organisme?: string;
+            pourQui?: string;
+            delai?: string;
+            montant?: string;
+            aSavoir?: string | null;
+            lienAide?: string | null;
+            idCategorie?: number;
+            idContact?: number | null;
+        };
+        AidStepCreate: {
+            contenu: string;
+        };
+        AidStepPatch: {
+            contenu?: string;
+            ordre?: number;
         };
         TextContentCreate: {
             text: string;
@@ -970,7 +1194,9 @@ export interface operations {
     };
     listCategories: {
         parameters: {
-            query?: never;
+            query?: {
+                idIut?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -986,6 +1212,8 @@ export interface operations {
                     "application/json": components["schemas"]["Category"][];
                 };
             };
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
             500: components["responses"]["InternalError"];
         };
     };
@@ -1013,8 +1241,35 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Catégorie supprimée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             500: components["responses"]["InternalError"];
         };
     };
@@ -1047,6 +1302,493 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listContactCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Catégories de contact de l'IUT */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"][];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    createContactCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryWrite"];
+            };
+        };
+        responses: {
+            /** @description Catégorie créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteContactCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Catégorie supprimée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateContactCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryWrite"];
+            };
+        };
+        responses: {
+            /** @description Catégorie modifiée */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listAidCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Catégories d'aide de l'IUT */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"][];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    createAidCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryWrite"];
+            };
+        };
+        responses: {
+            /** @description Catégorie créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteAidCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Catégorie supprimée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateAidCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryWrite"];
+            };
+        };
+        responses: {
+            /** @description Catégorie modifiée */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Category"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listAids: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                pageSize?: components["parameters"]["PageSize"];
+                idIut?: number;
+                idCategorie?: number;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Liste paginée des aides */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageAid"];
+                };
+            };
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    createAid: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AidCreate"];
+            };
+        };
+        responses: {
+            /** @description Aide créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aid"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getAid: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Aide demandée */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aid"];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteAid: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Aide supprimée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateAid: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AidPatch"];
+            };
+        };
+        responses: {
+            /** @description Aide modifiée */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Aid"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listAidSteps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Étapes ordonnées */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AidStep"][];
+                };
+            };
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    createAidStep: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AidStepCreate"];
+            };
+        };
+        responses: {
+            /** @description Étape créée */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AidStep"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteAidStep: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Étape supprimée */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateAidStep: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AidStepPatch"];
+            };
+        };
+        responses: {
+            /** @description Étape modifiée */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AidStep"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             422: components["responses"]["ValidationError"];
             500: components["responses"]["InternalError"];
         };
