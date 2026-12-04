@@ -1,6 +1,7 @@
-@import "tailwindcss";
-
+/* Les @import externes doivent précéder tout le reste, sinon ils sont ignorés */
 @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap');
+
+@import "tailwindcss";
 
 @theme {
     /* Couleurs */
@@ -14,6 +15,10 @@
     --color-violet-400: #7B57F5;
     --color-violet-100: #EAE3FF;
     --color-violet-50: #F3EFFF;
+
+    /* Gris (textes secondaires et bordures, issus de la maquette) */
+    --color-gris-600: #6D687E;
+    --color-gris-300: #DBD8E5;
 
     /* Couleurs thèmes (2 par 2) #garderie */
     --color-mint-strong: #14935F;
