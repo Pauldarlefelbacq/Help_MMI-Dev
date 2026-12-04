@@ -95,6 +95,10 @@ async function onLogout() {
                 <LayoutBaseMenuItem to="/profil/donnees" icon="/icons/menu/bouclier.svg" tone="mint" label="Mes données & confidentialité" description="Tes choix RGPD, export, effacement" />
             </LayoutBaseMenuGroup>
 
+            <LayoutBaseMenuGroup v-if="user.isAdmin" title="Administration">
+                <LayoutBaseMenuItem to="/admin" icon="/icons/menu/reglages.svg" label="Back-office" description="Comptes, contacts, fiches, aides et demandes" />
+            </LayoutBaseMenuGroup>
+
             <LayoutBaseMenuGroup title="Aide">
                 <LayoutBaseMenuItem to="/faq" icon="/icons/menu/question.svg" label="Aide & FAQ" />
                 <LayoutBaseMenuItem to="/faq/poser-une-question" icon="/icons/menu/signaler.svg" tone="corail" label="Poser une question à l’équipe" />

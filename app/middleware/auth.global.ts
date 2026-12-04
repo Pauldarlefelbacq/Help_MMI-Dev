@@ -8,6 +8,10 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (!isLoggedIn.value) await fetchMe()
   if (isLoggedIn.value) return
 
+  // Back-office : connexion dédiée, puis retour sur la page demandée.
+  if (to.path.startsWith('/admin')) {
+    return navigateTo({ path: '/admin/connexion', query: { redirect: to.fullPath } })
+  }
   // Première visite : écran de bienvenue. Sinon, connexion puis retour sur la page demandée.
   if (to.path === '/') return navigateTo('/auth/bienvenue')
   return navigateTo({ path: '/auth/login', query: { redirect: to.fullPath } })
