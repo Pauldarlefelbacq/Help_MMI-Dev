@@ -43,14 +43,21 @@
 - Use `page` (default `1`) and `pageSize` (default `20`, maximum `100`) for paginated routes. An out-of-range page is a valid `200` with an empty `items` array.
 - Search and filter content with `idIut`, `idCategorie`, and `q`. Preserve `TextContent.isFavorite`: it is `false` for visitors and indicates the current session user's favorite.
 - Only display and edit resources the current session can access. Admin IUT scope, admin category scope, content draft visibility, content ownership, comment ownership, report access, and sponsorship acceptance rules come from the contract; do not duplicate authorization in the UI as security.
-- Category management is global for administrators. Contact and content management are restricted to the administrator's IUT. Comments FAQ are separate from text content and replies are loaded with `/api/commentaires/{id}/reponses`.
+- Content, contact, and aid categories are scoped to an IUT. Category and related resource management is restricted to an administrator of that same IUT.
+- Contact creation requires `idCategorie` for a contact-category belonging to the contact's IUT. Aid records use an aid-category from the same IUT and may reference a contact from that IUT.
+- Aids and their steps are publicly readable; aid/category/step mutations require an administrator of the same IUT. Aid responses include `etapes`, ordered by `ordre`; the API assigns the next order on step creation, while updates may change `ordre`.
+- Comments FAQ are separate from text content and replies are loaded with `/api/commentaires/{id}/reponses`.
 - Create payloads:
   - registration: `nom`, `prenom`, `mail`, `password`, `anneeEtude`, optional `specialite` and `idIut`
   - login: `mail`, `password`
-  - contact: `service`, `description`, `mail`, optional `horaires`, `telephone`, `lat`, `lng`
-  - category: `label`
+  - contact: `service`, `description`, `mail`, required `idCategorie`, optional `horaires`, `telephone`, `lat`, `lng`
+  - category: `label`; `idIut` is derived from the route or admin session, not the request body
+  - aid: `nom`, `organisme`, `pourQui`, `delai`, `montant`, `idCategorie`, optional nullable `aSavoir`, `lienAide`, and `idContact`
+  - aid step: `contenu`; `ordre` is assigned by the API on creation
   - text content: `text`, optional `isDraft` and `idCategorie`
   - FAQ comment: `text`, optional `commentaireParent`
   - report: `text`
   - sponsorship: `idUserParrain`
 - Respect idempotence and state transitions: favorites use `PUT` and `DELETE`, report status changes use `PATCH` with `statut`, and sponsorship acceptance only sends `isAccepted: true`.
+- `app/types/schema.d.ts` is generated from the API OpenAPI schema; do not edit it manually. Regenerate it after API schema changes.
+- Keep application-facing type aliases in `app/types/types.ts` mapped to `components['schemas']`. Reuse the existing aliases (`Aide`, `AideEtapes`, etc.) and add aliases there when new generated types are needed.
