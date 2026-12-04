@@ -50,6 +50,13 @@
 }
 
 @layer base {
+    /* Lecture facilitée (dyslexie, malvoyance) : texte plus grand et plus espacé */
+    html.lecture-facilitee {
+        font-size: 112.5%;
+        letter-spacing: 0.02em;
+        word-spacing: 0.08em;
+    }
+
     *{
         font-family: var(--font-lexand);
     }

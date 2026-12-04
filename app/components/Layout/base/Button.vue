@@ -2,6 +2,8 @@
 interface Props {
     variant?: 'primary' | 'secondary'
     type?: 'button' | 'submit'
+    /** Si défini, le bouton devient un lien de navigation */
+    to?: string
     /** Affiche la flèche à droite du libellé */
     arrow?: boolean
     loading?: boolean
@@ -14,16 +16,20 @@ const props = withDefaults(defineProps<Props>(), {
     loading: false,
     disabled: false,
 })
+
+const NuxtLink = resolveComponent('NuxtLink')
 </script>
 
 <template>
-    <button
-        :type="props.type"
-        :disabled="props.disabled || props.loading"
-        :aria-busy="props.loading"
-        class="flex h-[52px] w-full cursor-pointer items-center justify-center gap-[10px] rounded-m px-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet disabled:cursor-not-allowed disabled:opacity-60"
+    <component
+        :is="props.to ? NuxtLink : 'button'"
+        :to="props.to"
+        :type="props.to ? undefined : props.type"
+        :disabled="props.to ? undefined : props.disabled || props.loading"
+        :aria-busy="props.loading || undefined"
+        class="flex h-[52px] w-full cursor-pointer items-center justify-center gap-[10px] rounded-m px-5 text-[0.938rem] font-semibold leading-5 no-underline transition-colors hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet disabled:cursor-not-allowed disabled:opacity-60"
         :class="props.variant === 'primary'
-            ? 'bg-violet text-white hover:bg-violet-700'
+            ? 'bg-violet text-white hover:bg-violet-700 hover:text-white'
             : 'border-[1.5px] border-violet-100 bg-white text-violet hover:bg-violet-50'"
     >
         <span
@@ -38,5 +44,5 @@ const props = withDefaults(defineProps<Props>(), {
             alt=""
             class="size-5 rotate-180"
         >
-    </button>
+    </component>
 </template>

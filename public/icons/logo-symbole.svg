@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54.4" height="54.4" viewBox="0 0 54.4 54.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo/Symbole">
+<path id="Vector" d="M18.1333 2.72H36.2667C40.3545 2.72 44.275 4.3439 47.1655 7.23446C50.0561 10.125 51.68 14.0455 51.68 18.1333V32.64C51.68 36.7279 50.0561 40.6483 47.1655 43.5389C44.275 46.4294 40.3545 48.0533 36.2667 48.0533H22.6667L11.7867 53.4933C10.6533 54.0827 9.42933 52.9493 9.97333 51.7707L12.6933 45.7867C9.95588 44.7658 7.56493 42.988 5.79915 40.6604C4.03338 38.3328 2.9655 35.5513 2.72 32.64V18.1333C2.72 14.0455 4.3439 10.125 7.23446 7.23446C10.125 4.3439 14.0455 2.72 18.1333 2.72Z" fill="url(#paint0_linear_0_78)"/>
+<path id="Vector_2" d="M19.9467 15.4133V36.2667M34.4533 15.4133V36.2667" stroke-width="10.2" stroke-linecap="round" stroke="white" style="stroke:white;stroke-opacity:1;"/>
+<path id="Vector_3" d="M19.9467 23.12C24.7822 29.7689 29.6178 29.7689 34.4533 23.12" stroke-width="8.5" stroke="white" style="stroke:white;stroke-opacity:1;"/>
+<path id="Vector_4" d="M45.3333 14.96C48.5881 14.96 51.2267 12.3215 51.2267 9.06667C51.2267 5.81187 48.5881 3.17333 45.3333 3.17333C42.0785 3.17333 39.44 5.81187 39.44 9.06667C39.44 12.3215 42.0785 14.96 45.3333 14.96Z" fill="#6CD3A4" style="fill:#6CD3A4;fill:color(display-p3 0.4235 0.8275 0.6431);fill-opacity:1;stroke:white;stroke-opacity:1;" stroke-width="4.25" stroke="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_78" x1="4.53333" y1="2.72" x2="49.8667" y2="53.4933" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7658EC" style="stop-color:#7658EC;stop-color:color(display-p3 0.4627 0.3451 0.9255);stop-opacity:1;"/>
+<stop offset="1" stop-color="#5935D8" style="stop-color:#5935D8;stop-color:color(display-p3 0.3490 0.2078 0.8471);stop-opacity:1;"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { Iut } from '~/types/types'
 
-definePageMeta({ layout: 'auth', middleware: 'auth' })
 useSeoMeta({ title: 'Mon profil · HelpMMI' })
 
 const api = useApi()
@@ -49,7 +48,7 @@ async function onLogout() {
 </script>
 
 <template>
-    <LayoutHeader title="Mon profil" back-to="/" />
+    <LayoutHeader title="Mon profil" />
 
     <template v-if="user">
         <LayoutBaseIntroCard

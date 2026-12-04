@@ -33,7 +33,7 @@ async function onSubmit() {
         // Redirection uniquement vers une route interne
         const redirect = typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') && !route.query.redirect.startsWith('//')
             ? route.query.redirect
-            : '/profil'
+            : '/'
         await navigateTo(redirect, { replace: true })
     }
     catch (err) {
@@ -50,7 +50,7 @@ async function onSubmit() {
 </script>
 
 <template>
-    <LayoutHeader title="Connexion" back-to="/" />
+    <LayoutHeader title="Connexion" back-to="/auth/bienvenue" />
 
     <LayoutBaseIntroCard
         eyebrow="Heureux de te revoir"
@@ -86,6 +86,10 @@ async function onSubmit() {
             required
             :error="errors.password"
         />
+
+        <div class="flex justify-end">
+            <NuxtLink to="/auth/mot-de-passe-oublie" class="no-underline hover:underline">Mot de passe oublié ?</NuxtLink>
+        </div>
 
         <LayoutBaseButton type="submit" arrow :loading="loading">
             Se connecter
