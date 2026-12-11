@@ -611,8 +611,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Lister les comptes étudiants de l'IUT de l'administrateur
-         * @description Seuls les comptes non administrateurs rattachés au même IUT sont renvoyés. Le mot de passe n'est jamais exposé.
+         * Lister les comptes de l'IUT de l'administrateur
+         * @description Les comptes étudiants et administrateurs rattachés au même IUT, administrateurs en premier. Le mot de passe n'est jamais exposé.
          */
         get: operations["listManagedUsers"];
         put?: never;
@@ -634,8 +634,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Obtenir un compte étudiant de l'IUT
-         * @description Un compte d'un autre IUT ou un administrateur renvoie 404, sans révéler son existence.
+         * Obtenir un compte de l'IUT
+         * @description Un compte d'un autre IUT renvoie 404, sans révéler son existence.
          */
         get: operations["getManagedUser"];
         put?: never;
@@ -649,6 +649,29 @@ export interface paths {
         head?: never;
         /** Modifier un compte étudiant de l'IUT */
         patch: operations["updateManagedUser"];
+        trace?: never;
+    };
+    "/api/admin/users/{id}/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Donner ou retirer le rôle administrateur
+         * @description Réservé à un administrateur, pour un compte de son IUT. Un administrateur ne peut pas changer son propre rôle. Le changement s'applique dès la requête suivante de l'utilisateur concerné.
+         */
+        patch: operations["updateManagedUserRole"];
         trace?: never;
     };
     "/api/contract.md": {
@@ -689,7 +712,9 @@ export interface components {
         Iut: {
             id: number;
             nom: string;
+            /** Format: double */
             lat: number | null;
+            /** Format: double */
             lng: number | null;
         };
         Contact: {
@@ -698,9 +723,11 @@ export interface components {
             description: string;
             /** Format: email */
             mail: string;
-            horaires: number | null;
+            horaires: string | null;
             telephone: number | null;
+            /** Format: double */
             lat: number | null;
+            /** Format: double */
             lng: number | null;
             idIut: number | null;
             idCategorie: number;
@@ -823,9 +850,11 @@ export interface components {
             description: string;
             /** Format: email */
             mail: string;
-            horaires?: number | null;
+            horaires?: string | null;
             telephone?: number | null;
+            /** Format: double */
             lat?: number | null;
+            /** Format: double */
             lng?: number | null;
             idCategorie: number;
         };
@@ -834,9 +863,11 @@ export interface components {
             description?: string;
             /** Format: email */
             mail?: string;
-            horaires?: number | null;
+            horaires?: string | null;
             telephone?: number | null;
+            /** Format: double */
             lat?: number | null;
+            /** Format: double */
             lng?: number | null;
             idCategorie?: number;
         };
@@ -916,6 +947,9 @@ export interface components {
             /** @enum {integer} */
             anneeEtude?: 1 | 2 | 3;
             specialite?: string | null;
+        };
+        UserRolePatch: {
+            isAdmin: boolean;
         };
         ApiError: {
             error: {
@@ -2360,6 +2394,8 @@ export interface operations {
                 /** @description Recherche dans le nom, le prénom et le mail (100 caractères max). */
                 q?: string;
                 anneeEtude?: 1 | 2 | 3;
+                /** @description Ne garder que les administrateurs (admin) ou les étudiants (etudiant). */
+                role?: "admin" | "etudiant";
             };
             header?: never;
             path?: never;
@@ -2463,6 +2499,38 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateManagedUserRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserRolePatch"];
+            };
+        };
+        responses: {
+            /** @description Rôle modifié */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             422: components["responses"]["ValidationError"];
             500: components["responses"]["InternalError"];
         };
