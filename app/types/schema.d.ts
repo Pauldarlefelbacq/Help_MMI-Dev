@@ -603,6 +603,54 @@ export interface paths {
         patch: operations["acceptSponsorship"];
         trace?: never;
     };
+    "/api/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lister les comptes étudiants de l'IUT de l'administrateur
+         * @description Seuls les comptes non administrateurs rattachés au même IUT sont renvoyés. Le mot de passe n'est jamais exposé.
+         */
+        get: operations["listManagedUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Obtenir un compte étudiant de l'IUT
+         * @description Un compte d'un autre IUT ou un administrateur renvoie 404, sans révéler son existence.
+         */
+        get: operations["getManagedUser"];
+        put?: never;
+        post?: never;
+        /**
+         * Supprimer un compte étudiant de l'IUT
+         * @description Supprime le compte, ses favoris et ses parrainages ; ses commentaires FAQ sont détachés du compte. La session de l'utilisateur supprimé devient invalide.
+         */
+        delete: operations["deleteManagedUser"];
+        options?: never;
+        head?: never;
+        /** Modifier un compte étudiant de l'IUT */
+        patch: operations["updateManagedUser"];
+        trace?: never;
+    };
     "/api/contract.md": {
         parameters: {
             query?: never;
@@ -851,6 +899,23 @@ export interface components {
         SponsorshipAccept: {
             /** @enum {boolean} */
             isAccepted: true;
+        };
+        PageUser: {
+            items: components["schemas"]["User"][];
+            page: number;
+            pageSize: number;
+            total: number;
+            totalPages: number;
+        };
+        /** @description Champs modifiables par un administrateur. isAdmin, password et idIut ne sont jamais modifiables par cette route. */
+        UserAdminPatch: {
+            nom?: string;
+            prenom?: string;
+            /** Format: email */
+            mail?: string;
+            /** @enum {integer} */
+            anneeEtude?: 1 | 2 | 3;
+            specialite?: string | null;
         };
         ApiError: {
             error: {
@@ -2283,6 +2348,121 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    listManagedUsers: {
+        parameters: {
+            query?: {
+                page?: components["parameters"]["Page"];
+                pageSize?: components["parameters"]["PageSize"];
+                /** @description Recherche dans le nom, le prénom et le mail (100 caractères max). */
+                q?: string;
+                anneeEtude?: 1 | 2 | 3;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Liste paginée des comptes */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageUser"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    getManagedUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Compte demandé */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    deleteManagedUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Compte supprimé */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            500: components["responses"]["InternalError"];
+        };
+    };
+    updateManagedUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant entier strictement positif */
+                id: components["parameters"]["Id"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserAdminPatch"];
+            };
+        };
+        responses: {
+            /** @description Compte modifié */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             422: components["responses"]["ValidationError"];
             500: components["responses"]["InternalError"];
         };

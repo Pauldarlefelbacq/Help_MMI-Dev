@@ -1,3 +1,7 @@
+<script setup lang="ts">
+useSeoMeta({ title: 'Accueil · HelpMMI' })
+</script>
+
 <template>
-    <h1>Accueil</h1>
+    <LayoutHeader title="Accueil" />
 </template>

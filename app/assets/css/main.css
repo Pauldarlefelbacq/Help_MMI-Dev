@@ -1,6 +1,7 @@
-@import "tailwindcss";
-
+/* Les @import externes doivent précéder tout le reste, sinon ils sont ignorés */
 @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap');
+
+@import "tailwindcss";
 
 @theme {
     /* Couleurs */
@@ -14,6 +15,10 @@
     --color-violet-400: #7B57F5;
     --color-violet-100: #EAE3FF;
     --color-violet-50: #F3EFFF;
+
+    /* Gris (textes secondaires et bordures, issus de la maquette) */
+    --color-gris-600: #6D687E;
+    --color-gris-300: #DBD8E5;
 
     /* Couleurs thèmes (2 par 2) #garderie */
     --color-mint-strong: #14935F;
@@ -103,4 +108,58 @@
         text-decoration: none;
         color: var(--color-violet);
     }
+}
+
+/* ------------------------------------------------------------------
+   Accessibilité & lecture (préférences de l'étudiant·e, cf. preferences.client.ts)
+   Hors @layer : ces règles doivent passer devant les utilitaires Tailwind.
+   ------------------------------------------------------------------ */
+
+/* Lecture facilitée : espacement des lettres et des lignes renforcé (dyslexie) */
+html.lecture-facilitee body {
+    letter-spacing: 0.05em;
+    word-spacing: 0.12em;
+}
+html.lecture-facilitee :is(p, li, dd, label, span, a, button, input, textarea) {
+    line-height: 1.7;
+}
+
+/* Contraste renforcé : textes secondaires plus foncés, contours visibles (malvoyance) */
+html.contraste-renforce {
+    --color-gris-600: var(--color-prune);
+    --color-gris-300: #6D687E;
+    --color-violet-100: var(--color-violet-400);
+}
+html.contraste-renforce :focus-visible {
+    outline-width: 3px !important;
+}
+
+/* Réduire les animations : moins de mouvements à l'écran */
+html.reduire-animations *,
+html.reduire-animations *::before,
+html.reduire-animations *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Police de lecture */
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "OpenDyslexic";
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.0/files/opendyslexic-latin-700-normal.woff2") format("woff2");
+    font-weight: 500 900;
+    font-display: swap;
+}
+html.police-systeme {
+    --font-lexand: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html.police-opendyslexic {
+    --font-lexand: "OpenDyslexic", sans-serif;
 }
