@@ -25,7 +25,7 @@ const telephoneAffiche = (tel: number | null) => tel === null ? '' : String(tel)
 // Formulaire (création ou modification)
 const selectedId = ref<number | null>(null)
 const creating = ref(false)
-const form = reactive({ service: '', description: '', mail: '', telephone: '', idCategorie: null as number | null })
+const form = reactive({ service: '', description: '', mail: '', telephone: '', horaires: '', lat: '', lng: '', idCategorie: null as number | null })
 type Field = keyof typeof form
 const errors = reactive<Partial<Record<Field, string>>>({})
 const message = ref<{ type: 'success' | 'error', text: string } | null>(null)
@@ -44,6 +44,9 @@ function edit(contact: Contact) {
         description: contact.description,
         mail: contact.mail,
         telephone: telephoneAffiche(contact.telephone),
+        horaires: contact.horaires ?? '',
+        lat: contact.lat === null ? '' : String(contact.lat),
+        lng: contact.lng === null ? '' : String(contact.lng),
         idCategorie: contact.idCategorie,
     })
 }
@@ -51,8 +54,25 @@ function nouveau() {
     reset()
     creating.value = true
     selectedId.value = null
-    Object.assign(form, { service: '', description: '', mail: '', telephone: '', idCategorie: filtre.value ?? cats.value[0]?.id ?? null })
+    Object.assign(form, { service: '', description: '', mail: '', telephone: '', horaires: '', lat: '', lng: '', idCategorie: filtre.value ?? cats.value[0]?.id ?? null })
 }
+
+/** '' → null, « 47,51 » ou « 47.51 » → 47.51, texte invalide → undefined */
+function coordonnee(value: string): number | null | undefined {
+    const v = value.trim().replace(',', '.')
+    if (!v) return null
+    const n = Number(v)
+    return Number.isFinite(n) ? n : undefined
+}
+
+// Aperçu de la position sur la carte, mis à jour pendant la saisie
+const apercu = computed(() => {
+    const lat = coordonnee(form.lat)
+    const lng = coordonnee(form.lng)
+    return typeof lat === 'number' && typeof lng === 'number'
+        ? [{ id: 'apercu', lat, lng, label: form.service || 'Contact' }]
+        : []
+})
 
 function validate() {
     errors.service = validateRequired(form.service, 'Le nom du service est obligatoire.')
@@ -61,6 +81,13 @@ function validate() {
     errors.idCategorie = form.idCategorie ? undefined : 'Choisissez une catégorie.'
     const digits = form.telephone.replace(/\D/g, '')
     errors.telephone = form.telephone.trim() && !/^\d{9,10}$/.test(digits) ? 'Numéro à 10 chiffres attendu.' : undefined
+    // Position : les deux coordonnées ensemble, ou aucune
+    const lat = coordonnee(form.lat)
+    const lng = coordonnee(form.lng)
+    errors.lat = lat === undefined || (lat !== null && Math.abs(lat) > 90) ? 'Latitude entre -90 et 90 (ex. 47.5101).' : undefined
+    errors.lng = lng === undefined || (lng !== null && Math.abs(lng) > 180) ? 'Longitude entre -180 et 180 (ex. 6.8006).' : undefined
+    if (!errors.lat && !errors.lng && (lat === null) !== (lng === null)) errors.lng = 'Renseignez la latitude et la longitude ensemble.'
+    errors.horaires = form.horaires.length > 200 ? '200 caractères maximum.' : undefined
     return !Object.values(errors).some(Boolean)
 }
 
@@ -73,6 +100,9 @@ async function save() {
         description: form.description.trim(),
         mail: form.mail.trim(),
         telephone: digits ? Number(digits) : null,
+        horaires: form.horaires.trim() || null,
+        lat: coordonnee(form.lat) ?? null,
+        lng: coordonnee(form.lng) ?? null,
         idCategorie: form.idCategorie!,
     }
     saving.value = true
@@ -86,7 +116,7 @@ async function save() {
     }
     catch (err) {
         const { message: text, fields } = parseApiError(err)
-        for (const key of ['service', 'description', 'mail', 'telephone', 'idCategorie'] as Field[]) errors[key] = firstFieldError(fields, key)
+        for (const key of ['service', 'description', 'mail', 'telephone', 'horaires', 'lat', 'lng', 'idCategorie'] as Field[]) errors[key] = firstFieldError(fields, key)
         message.value = { type: 'error', text }
     }
     finally {
@@ -149,6 +179,13 @@ async function remove() {
                 <AdminInput v-model="form.description" label="À quoi sert ce service ?" textarea :rows="4" required :error="errors.description" />
                 <AdminInput v-model="form.mail" label="E-mail" type="email" required :error="errors.mail" />
                 <AdminInput v-model="form.telephone" label="Téléphone" placeholder="03 81 00 00 00" :error="errors.telephone" />
+                <AdminInput v-model="form.horaires" label="Horaires" placeholder="Lun–ven · 8 h 30 – 12 h" :error="errors.horaires" />
+                <div class="flex gap-3">
+                    <AdminInput v-model="form.lat" label="Latitude" placeholder="47.5101" :error="errors.lat" />
+                    <AdminInput v-model="form.lng" label="Longitude" placeholder="6.8006" :error="errors.lng" />
+                </div>
+                <p class="body -mt-2 text-gris-600">Astuce : clic droit sur le lieu dans OpenStreetMap ou Google Maps pour copier ses coordonnées.</p>
+                <CarteMap :points="apercu" show-labels label="Aperçu de la position" class="h-[180px]" />
                 <AdminSelect v-model="form.idCategorie" label="Catégorie" required :options="cats.map(c => ({ value: c.id as number | null, label: c.label }))" :error="errors.idCategorie" />
                 <FormAlert v-if="message" :variant="message.type">{{ message.text }}</FormAlert>
                 <LayoutBaseButton type="submit" arrow :loading="saving">{{ creating ? 'Créer la fiche' : 'Enregistrer' }}</LayoutBaseButton>

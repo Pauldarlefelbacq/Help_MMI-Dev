@@ -11,6 +11,7 @@
     "type": "npx openapi-typescript https://helpmmi-api.pauldarlef.fr/api/openapi.json -o app/types/schema.d.ts"
   },
   "dependencies": {
+    "@nuxtjs/leaflet": "^1.3.3",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
