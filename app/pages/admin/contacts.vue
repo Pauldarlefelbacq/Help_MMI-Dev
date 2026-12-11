@@ -65,13 +65,21 @@ function coordonnee(value: string): number | null | undefined {
     return Number.isFinite(n) ? n : undefined
 }
 
-// Aperçu de la position sur la carte, mis à jour pendant la saisie
-const apercu = computed(() => {
-    const lat = coordonnee(form.lat)
-    const lng = coordonnee(form.lng)
-    return typeof lat === 'number' && typeof lng === 'number'
-        ? [{ id: 'apercu', lat, lng, label: form.service || 'Contact' }]
-        : []
+// Position partagée entre la carte (clic / glisser) et les champs latitude / longitude
+const position = computed<{ lat: number, lng: number } | null>({
+    get() {
+        const lat = coordonnee(form.lat)
+        const lng = coordonnee(form.lng)
+        return typeof lat === 'number' && typeof lng === 'number' && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+            ? { lat, lng }
+            : null
+    },
+    set(value) {
+        form.lat = value ? String(value.lat) : ''
+        form.lng = value ? String(value.lng) : ''
+        delete errors.lat
+        delete errors.lng
+    },
 })
 
 function validate() {
@@ -180,12 +188,14 @@ async function remove() {
                 <AdminInput v-model="form.mail" label="E-mail" type="email" required :error="errors.mail" />
                 <AdminInput v-model="form.telephone" label="Téléphone" placeholder="03 81 00 00 00" :error="errors.telephone" />
                 <AdminInput v-model="form.horaires" label="Horaires" placeholder="Lun–ven · 8 h 30 – 12 h" :error="errors.horaires" />
-                <div class="flex gap-3">
-                    <AdminInput v-model="form.lat" label="Latitude" placeholder="47.5101" :error="errors.lat" />
-                    <AdminInput v-model="form.lng" label="Longitude" placeholder="6.8006" :error="errors.lng" />
-                </div>
-                <p class="body -mt-2 text-gris-600">Astuce : clic droit sur le lieu dans OpenStreetMap ou Google Maps pour copier ses coordonnées.</p>
-                <CarteMap :points="apercu" show-labels label="Aperçu de la position" class="h-[180px]" />
+                <fieldset class="flex flex-col gap-3">
+                    <legend class="mb-2 text-xs font-medium text-gris-600">Position sur la carte</legend>
+                    <CartePicker v-model="position" :label="`Position de ${form.service || 'ce contact'}`" />
+                    <div class="flex gap-3">
+                        <AdminInput v-model="form.lat" label="Latitude" placeholder="47.5101" :error="errors.lat" />
+                        <AdminInput v-model="form.lng" label="Longitude" placeholder="6.8006" :error="errors.lng" />
+                    </div>
+                </fieldset>
                 <AdminSelect v-model="form.idCategorie" label="Catégorie" required :options="cats.map(c => ({ value: c.id as number | null, label: c.label }))" :error="errors.idCategorie" />
                 <FormAlert v-if="message" :variant="message.type">{{ message.text }}</FormAlert>
                 <LayoutBaseButton type="submit" arrow :loading="saving">{{ creating ? 'Créer la fiche' : 'Enregistrer' }}</LayoutBaseButton>
