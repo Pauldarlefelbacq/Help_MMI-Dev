@@ -21,5 +21,7 @@ export function useAidesPourMoi() {
     return data.value.aides.filter(a => ids.has(a.idCategorie))
   })
 
-  return { aides, status, effacer }
+  const themeDe = (idCategorie: number) => themeDeCategorie(data.value.categories.find(c => c.id === idCategorie)?.label)
+
+  return { aides, themeDe, status, effacer }
 }
