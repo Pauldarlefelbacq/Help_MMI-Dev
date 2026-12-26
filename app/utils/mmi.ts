@@ -10,11 +10,11 @@ export const UE = [
 export const SEMESTRES = [1, 2]
 
 /** Liens à compléter : la maquette ne donne aucune adresse. */
-export const ESPACES: { nom: string, description: string, url?: string }[] = [
-  { nom: 'Discord de la promo', description: 'Entraide entre étudiant·es' },
-  { nom: 'Moodle', description: 'Cours, sujets et dépôts' },
-  { nom: 'Discord avec les profs', description: 'Pose tes questions aux enseignants' },
-  { nom: 'Mail étudiant', description: 'Ta boîte universitaire' },
+export const ESPACES: { nom: string, description: string, icon: string, tone: 'violet' | 'yellow' | 'mint' | 'light', url?: string }[] = [
+  { nom: 'Discord de la promo', description: 'Entraide entre étudiant·es', icon: '/icons/menu/profil.svg', tone: 'violet' },
+  { nom: 'Moodle', description: 'Cours, sujets et dépôts', icon: '/icons/menu/livret.svg', tone: 'yellow' },
+  { nom: 'Discord avec les profs', description: 'Pose tes questions aux enseignants', icon: '/icons/menu/question.svg', tone: 'mint' },
+  { nom: 'Mail étudiant', description: 'Ta boîte universitaire', icon: '/icons/menu/mail.svg', tone: 'light' },
 ]
 
 export const LOGICIELS = [
