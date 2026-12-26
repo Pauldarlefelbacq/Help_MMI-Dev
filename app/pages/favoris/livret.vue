@@ -8,7 +8,8 @@ const favoris = computed(() => chapitres.value
 </script>
 
 <template>
-    <LayoutHeader title="Favoris du livret" back-to="/favoris" />
+    <LayoutHeader title="Mes favoris" back-to="/profil" />
+    <FavorisOnglets />
 
     <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
     <FormAlert v-else-if="status === 'error'">Impossible de charger tes favoris. Réessaie plus tard.</FormAlert>

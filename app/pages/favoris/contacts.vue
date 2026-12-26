@@ -3,5 +3,6 @@ useSeoMeta({ title: 'Contacts favoris · HelpMMI' })
 </script>
 
 <template>
-    <LayoutHeader title="Contacts favoris" back-to="/favoris" />
+    <LayoutHeader title="Mes favoris" back-to="/profil" />
+    <FavorisOnglets />
 </template>
