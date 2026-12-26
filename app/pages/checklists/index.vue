@@ -5,9 +5,9 @@ const { data: listes, status } = await useLivret().checklists()
 const { estFait } = useProgression('checklists')
 
 const resumes = computed(() => listes.value.map((liste) => {
-    const { titre, lignes } = decouperContenu(liste.text)
-    const faites = lignes.filter(l => estFait(`${liste.id}:${l}`)).length
-    return { id: liste.id, titre, resume: `${faites} / ${lignes.length} étapes`, fini: lignes.length > 0 && faites === lignes.length }
+    const { titre, etapes } = decouperChecklist(liste.text)
+    const faites = etapes.filter(l => estFait(`${liste.id}:${l}`)).length
+    return { id: liste.id, titre, resume: `${faites} / ${etapes.length} étapes`, fini: etapes.length > 0 && faites === etapes.length }
 }))
 </script>
 
