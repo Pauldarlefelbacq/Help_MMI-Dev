@@ -1,7 +1,7 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Ressources · HelpMMI' })
+definePageMeta({ redirect: '/mmi/ressources/logiciels' })
 </script>
 
 <template>
-    <LayoutHeader title="Ressources" back-to="/mmi" />
+    <div />
 </template>
