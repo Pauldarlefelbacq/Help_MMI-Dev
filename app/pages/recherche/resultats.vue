@@ -3,7 +3,7 @@ useSeoMeta({ title: 'Résultats · HelpMMI' })
 
 const route = useRoute()
 const { user } = useAuth()
-const { iuts, liste } = useAides()
+const { iuts, liste, categories } = useAides()
 const { parIut } = useContacts()
 
 const q = computed(() => String(route.query.q ?? '').trim())
@@ -14,18 +14,20 @@ const { data, status } = await useAsyncData(
     'recherche-resultats',
     async () => {
         const idIut = user.value?.idIut ?? (await iuts()).items[0]?.id
-        if (!q.value || !idIut) return { aides: [], contacts: [] }
-        const [aides, contacts] = await Promise.all([liste({ idIut, q: q.value }), parIut(idIut)])
+        if (!q.value || !idIut) return { aides: [], contacts: [], categories: [] }
+        const [aides, contacts, cats] = await Promise.all([liste({ idIut, q: q.value }), parIut(idIut), categories(idIut)])
         // Les contacts n'ont pas de recherche côté API : filtrage ici
         const mot = q.value.toLowerCase()
         return {
             aides: aides.items,
+            categories: cats,
             contacts: contacts.filter(c => `${c.service} ${c.description}`.toLowerCase().includes(mot)),
         }
     },
-    { watch: [q], default: () => ({ aides: [], contacts: [] }) },
+    { watch: [q], default: () => ({ aides: [], contacts: [], categories: [] }) },
 )
 
+const themeDe = (idCategorie: number) => themeDeCategorie(data.value.categories.find(c => c.id === idCategorie)?.label)
 const total = computed(() => data.value.aides.length + data.value.contacts.length)
 </script>
 
@@ -43,7 +45,7 @@ const total = computed(() => data.value.aides.length + data.value.contacts.lengt
 
         <template v-if="data.aides.length">
             <h3 class="text-xs font-semibold uppercase text-gris-600">Aides</h3>
-            <AideCard v-for="aide in data.aides" :key="aide.id" :aide="aide" />
+            <AideCard v-for="aide in data.aides" :key="aide.id" :aide="aide" :theme="themeDe(aide.idCategorie)" />
         </template>
 
         <template v-if="data.contacts.length">

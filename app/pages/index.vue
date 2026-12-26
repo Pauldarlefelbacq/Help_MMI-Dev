@@ -12,7 +12,7 @@ const raccourcis = [
 
 const { data: listes } = useLivret().checklists()
 const { data: conseils } = useLivret().conseils()
-const { aides } = useAidesPourMoi()
+const { aides, themeDe } = useAidesPourMoi()
 const { estFait } = useProgression('checklists')
 
 // Première check-list encore à terminer
@@ -52,7 +52,7 @@ const conseil = computed(() => {
         <h2 id="aides-pour-toi" class="text-prune">Aides pour toi</h2>
         <!-- Dépend des réponses gardées sur l'appareil -->
         <ClientOnly>
-            <AideCard v-for="aide in aides.slice(0, 3)" :key="aide.id" :aide="aide" />
+            <AideCard v-for="aide in aides.slice(0, 3)" :key="aide.id" :aide="aide" :theme="themeDe(aide.idCategorie)" />
             <NuxtLink v-if="!aides.length" to="/simulateur" class="body no-underline hover:underline">Réponds à 4 questions pour les voir</NuxtLink>
         </ClientOnly>
     </section>

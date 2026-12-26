@@ -30,3 +30,8 @@ export function estDuTheme(label: string, slug: ThemeSlug): boolean {
   const texte = label.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
   return THEME_DETAILS[slug].motsCles.some(mot => texte.includes(mot))
 }
+
+/** Thème d'une catégorie d'aide, pour choisir son icône et sa couleur. */
+export function themeDeCategorie(label?: string): ThemeSlug | undefined {
+  return label ? THEMES.find(t => estDuTheme(label, t.slug))?.slug : undefined
+}

@@ -60,7 +60,7 @@ const resume = computed(() => {
     <template v-else-if="data.aides.length || data.contacts.length">
         <section v-if="data.aides.length" class="flex flex-col gap-3" aria-labelledby="aides">
             <h2 id="aides" class="text-prune">Les aides</h2>
-            <AideCard v-for="aide in data.aides" :key="aide.id" :aide="aide" />
+            <AideCard v-for="aide in data.aides" :key="aide.id" :aide="aide" :theme="theme!.slug" />
         </section>
         <section v-if="data.contacts.length" class="flex flex-col gap-3" aria-labelledby="contacts">
             <h2 id="contacts" class="text-prune">Qui contacter</h2>
