@@ -36,7 +36,7 @@ defineProps<Props>()
         </div>
 
         <NuxtLink to="/recherche" class="flex items-center gap-3 rounded-l bg-white px-4 py-3 text-[0.938rem] font-normal text-gris-600 no-underline hover:text-violet hover:no-underline focus-visible:outline-2 focus-visible:outline-white">
-            <span class="size-5 shrink-0 bg-violet" :style="{ maskImage: 'url(/icons/nav/explorer.svg)', maskSize: 'contain', maskRepeat: 'no-repeat' }" aria-hidden="true" />
+            <span class="size-5 shrink-0 bg-violet" :style="{ maskImage: 'url(/icons/menu/recherche.svg)', maskSize: 'contain', maskRepeat: 'no-repeat' }" aria-hidden="true" />
             Rechercher une aide, un service…
         </NuxtLink>
     </header>
