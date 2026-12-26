@@ -18,7 +18,7 @@ const lus = computed(() => chapitres.value.filter(c => estFait(String(c.id))).le
     <LayoutBaseEmptyState v-else-if="!chapitres.length" icon="/icons/livret.svg" title="Le livret arrive" text="Ton IUT n’a pas encore publié de chapitre." />
     <template v-else>
         <LayoutBaseProgressBar label="Ta progression" :value="lus" :max="chapitres.length" />
-        <LayoutBaseSearch v-model="recherche" placeholder="Chercher dans le livret…" />
+        <LayoutBaseSearch v-model="recherche" label="Chercher dans le livret" placeholder="Chercher dans le livret…" />
         <section class="flex flex-col gap-3" aria-labelledby="chapitres">
             <h2 id="chapitres" class="text-prune">Les chapitres</h2>
             <LivretLinkItem
