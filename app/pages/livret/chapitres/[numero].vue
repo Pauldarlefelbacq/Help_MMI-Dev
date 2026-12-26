@@ -23,6 +23,7 @@ async function terminer() {
     <FormAlert v-else-if="status === 'error'">Impossible de charger ce chapitre. Réessaie plus tard.</FormAlert>
     <LayoutBaseEmptyState v-else-if="!contenu" icon="/icons/livret.svg" title="Chapitre introuvable" />
     <article v-else class="flex flex-col gap-3">
+        <LayoutBaseProgressBar label="Chapitre" :value="numero" :max="chapitres.length" />
         <h1 class="text-prune">{{ contenu.titre }}</h1>
         <LayoutBaseListenButton :text="chapitre!.text" />
         <p v-for="(ligne, i) in contenu.lignes" :key="i" class="text-prune">{{ ligne }}</p>
