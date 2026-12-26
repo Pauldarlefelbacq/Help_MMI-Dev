@@ -21,8 +21,7 @@ useSeoMeta({ title: 'Fiche hors ligne · HelpMMI' })
     <p v-if="!charge" class="body text-gris-600">Chargement…</p>
     <template v-else-if="aide">
         <p class="body rounded-l bg-yellow-weak p-4 text-prune">Copie enregistrée sur ton téléphone : les informations ont pu changer.</p>
-        <h1 class="text-prune">{{ aide.nom }}</h1>
-        <p class="body text-gris-600">{{ aide.organisme }}</p>
+        <AideEntete :nom="aide.nom" :organisme="aide.organisme" />
         <dl class="grid grid-cols-3 items-start gap-[10px]">
             <AideInfoTile label="Pour qui" :value="aide.pourQui" />
             <AideInfoTile label="Délai" :value="aide.delai" tone="mint" />
