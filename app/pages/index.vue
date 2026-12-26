@@ -18,8 +18,8 @@ const { estFait } = useProgression('checklists')
 // Première check-list encore à terminer
 const checklist = computed(() => listes.value
     .map((liste) => {
-        const { titre, lignes } = decouperContenu(liste.text)
-        return { id: liste.id, titre, total: lignes.length, faites: lignes.filter(l => estFait(`${liste.id}:${l}`)).length }
+        const { titre, etapes } = decouperChecklist(liste.text)
+        return { id: liste.id, titre, total: etapes.length, faites: etapes.filter(l => estFait(`${liste.id}:${l}`)).length }
     })
     .find(l => l.faites < l.total))
 
