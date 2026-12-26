@@ -9,8 +9,6 @@ const { user } = useAuth()
 const { iuts, liste, categories } = useAides()
 const { parIut, categories: categoriesContacts } = useContacts()
 
-const fonds = { violet: 'bg-violet-50', yellow: 'bg-yellow-weak', corail: 'bg-corail-weak', mint: 'bg-mint-weak' }
-
 const { data, status } = await useAsyncData(
     `theme-${theme.slug}`,
     async () => {
@@ -37,13 +35,7 @@ const resume = computed(() => {
 </script>
 
 <template>
-    <!-- Bandeau pleine largeur, à la couleur du thème -->
-    <header class="-mx-5 -mt-4 flex flex-col gap-3 rounded-b-xl px-5 pb-6 pt-4" :class="fonds[theme!.tone]">
-        <div class="flex items-center">
-            <LayoutBaseButtonIcon icon="/icons/retour.svg" label="Retour aux thèmes" to="/themes" />
-            <p class="flex-1 text-center font-semibold text-prune">{{ theme!.label }}</p>
-            <span class="size-[42px] shrink-0" aria-hidden="true" />
-        </div>
+    <LayoutBaseBanner :title="theme!.label" :tone="theme!.tone" back-to="/themes" back-label="Retour aux thèmes">
         <div class="flex items-center gap-4">
             <span class="flex size-[72px] shrink-0 items-center justify-center rounded-l bg-white">
                 <img :src="theme!.icon" alt="" class="size-9">
@@ -53,7 +45,7 @@ const resume = computed(() => {
                 <p v-if="status === 'success'" class="body text-gris-600">{{ resume }}</p>
             </div>
         </div>
-    </header>
+    </LayoutBaseBanner>
 
     <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
     <FormAlert v-else-if="status === 'error'">Impossible de charger ce thème. Réessaie plus tard.</FormAlert>

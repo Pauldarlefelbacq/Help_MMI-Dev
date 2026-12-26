@@ -11,14 +11,26 @@ const lus = computed(() => chapitres.value.filter(c => estFait(String(c.id))).le
 </script>
 
 <template>
-    <LayoutHeader title="Livret Lutile" />
+    <LayoutBaseBanner title="Livret Lutile" tone="yellow">
+        <div class="flex items-center gap-4">
+            <span class="flex size-[72px] shrink-0 items-center justify-center rounded-l bg-white">
+                <span class="size-9 bg-violet" :style="{ maskImage: 'url(/icons/menu/livret.svg)', maskSize: 'contain', maskRepeat: 'no-repeat', maskPosition: 'center' }" aria-hidden="true" />
+            </span>
+            <div class="flex flex-col gap-1">
+                <h1 class="text-prune">Le guide pratique de ton IUT</h1>
+                <p v-if="chapitres.length" class="body text-gris-600">{{ chapitres.length }} chapitre{{ chapitres.length > 1 ? 's' : '' }}</p>
+            </div>
+        </div>
+        <template v-if="chapitres.length">
+            <LayoutBaseProgressBar label="Ta progression" :value="lus" :max="chapitres.length" />
+            <LayoutBaseSearch v-model="recherche" label="Chercher dans le livret" placeholder="Chercher dans le livret…" />
+        </template>
+    </LayoutBaseBanner>
 
     <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
     <FormAlert v-else-if="status === 'error'">Impossible de charger le livret. Réessaie plus tard.</FormAlert>
     <LayoutBaseEmptyState v-else-if="!chapitres.length" icon="/icons/livret.svg" title="Le livret arrive" text="Ton IUT n’a pas encore publié de chapitre." />
     <template v-else>
-        <LayoutBaseProgressBar label="Ta progression" :value="lus" :max="chapitres.length" />
-        <LayoutBaseSearch v-model="recherche" label="Chercher dans le livret" placeholder="Chercher dans le livret…" />
         <section class="flex flex-col gap-3" aria-labelledby="chapitres">
             <h2 id="chapitres" class="text-prune">Les chapitres</h2>
             <LivretLinkItem

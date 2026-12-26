@@ -15,15 +15,23 @@ async function recommencer() {
 </script>
 
 <template>
-    <LayoutHeader title="Tes résultats" back-to="/simulateur/etape/4" />
+    <LayoutBaseBanner title="Tes résultats" tone="mint" back-to="/simulateur/etape/4">
+        <!-- Les réponses sont dans le localStorage : rien à compter côté serveur -->
+        <ClientOnly>
+            <div v-if="status === 'success' && resultats.length" class="flex items-center gap-4">
+                <span class="flex size-[72px] shrink-0 items-center justify-center rounded-l bg-white text-[2rem] font-extrabold text-mint-strong" aria-hidden="true">{{ resultats.length }}</span>
+                <div class="flex flex-col gap-1">
+                    <h1 class="text-prune">{{ titre }}</h1>
+                    <p class="body text-prune">Vérifie les conditions sur chaque fiche : ce n’est pas une décision d’éligibilité.</p>
+                </div>
+            </div>
+        </ClientOnly>
+    </LayoutBaseBanner>
 
-    <!-- Les réponses sont dans le localStorage : rien à afficher côté serveur -->
     <ClientOnly>
         <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
         <FormAlert v-else-if="status === 'error'">Impossible de charger les aides. Réessaie plus tard.</FormAlert>
         <template v-else-if="resultats.length">
-            <h1 class="text-prune">{{ titre }}</h1>
-            <p class="body text-gris-600">Vérifie les conditions sur chaque fiche : ce n’est pas une décision d’éligibilité.</p>
             <AideCard v-for="aide in resultats" :key="aide.id" :aide="aide" :theme="themeDe(aide.idCategorie)" />
         </template>
         <LayoutBaseEmptyState v-else icon="/icons/menu/etoile.svg" title="Aucune aide trouvée" text="Essaie avec d’autres réponses, ou parcours toutes les aides.">
