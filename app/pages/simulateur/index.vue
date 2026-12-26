@@ -1,7 +1,7 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Simulateur d’aides · HelpMMI' })
+definePageMeta({ redirect: '/simulateur/etape/1' })
 </script>
 
 <template>
-    <LayoutHeader title="Simulateur d’aides" back-to="/" />
+    <div />
 </template>
