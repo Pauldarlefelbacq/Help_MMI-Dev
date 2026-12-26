@@ -20,6 +20,9 @@ const etapes = computed(() => aide.value?.etapes.map(e => ({ text: e.contenu }))
 // On n'ouvre que des liens web (pas de `javascript:` saisi par erreur)
 const lien = computed(() => /^https?:\/\//i.test(aide.value?.lienAide ?? '') ? aide.value!.lienAide! : null)
 
+const { enregistrer } = useAideHorsLigne()
+onMounted(() => watch(aide, valeur => valeur && enregistrer(valeur), { immediate: true }))
+
 useSeoMeta({ title: () => `${aide.value?.nom ?? 'Fiche aide'} · HelpMMI` })
 </script>
 
@@ -84,5 +87,8 @@ useSeoMeta({ title: () => `${aide.value?.nom ?? 'Fiche aide'} · HelpMMI` })
     <LayoutBaseEmptyState v-else-if="introuvable" icon="/icons/menu/etoile.svg" title="Aide introuvable" text="Cette aide n’existe plus ou a été déplacée.">
         <NuxtLink to="/aides" class="no-underline hover:underline">Voir les aides</NuxtLink>
     </LayoutBaseEmptyState>
-    <FormAlert v-else>Impossible de charger cette aide. Réessaie plus tard.</FormAlert>
+    <template v-else>
+        <FormAlert>Impossible de charger cette aide. Réessaie plus tard.</FormAlert>
+        <NuxtLink :to="`/aides/${id}/hors-ligne`" class="body text-center">Voir la copie enregistrée</NuxtLink>
+    </template>
 </template>
