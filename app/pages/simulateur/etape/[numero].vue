@@ -12,6 +12,8 @@ useSeoMeta({ title: 'Simulateur d’aides · HelpMMI' })
 
 const { reponses } = useSimulateur()
 
+const { aides } = useAidesPourMoi()
+
 /** On ne passe à la suite qu'une fois la question répondue. */
 const repondu = computed(() => [
     reponses.value.situation,
@@ -50,6 +52,8 @@ const suivant = () => navigateTo(numero.value < TOTAL ? `/simulateur/etape/${num
             <FormRange v-model="reponses.ressources" label="Tes ressources par mois" :min="0" :max="1500" :step="50" unit="€" min-label="0 €" max-label="1 500 € et +" />
             <p class="body text-gris-600">Tes réponses restent sur ton téléphone.</p>
         </template>
+
+        <SimulateurCompteur v-if="numero > 1 && aides.length" :noms="aides.map(a => a.nom)" />
 
         <div class="flex gap-2">
             <NuxtLink v-if="numero > 1" :to="`/simulateur/etape/${numero - 1}`" class="flex flex-1 items-center justify-center rounded-l border border-gris-300 bg-white font-semibold text-violet no-underline hover:no-underline">Retour</NuxtLink>
