@@ -5,7 +5,7 @@ const numero = computed(() => Number(route.params.numero))
 
 definePageMeta({
     // Comme la maquette : pas de barre d'onglets pendant le questionnaire
-    layout: 'demarrage',
+    layout: 'auth',
     validate: route => ['1', '2', '3', '4'].includes(String(route.params.numero)),
 })
 useSeoMeta({ title: 'Simulateur d’aides · HelpMMI' })
