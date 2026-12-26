@@ -35,4 +35,5 @@ const enCours = computed(() => resumes.value.find(l => l.faites > 0 && l.faites 
             :actif="liste.id === enCours"
         />
     </template>
+    <NuxtLink to="/checklists/perso" class="body text-center font-semibold no-underline hover:underline">Créer ma propre check-list</NuxtLink>
 </template>
