@@ -6,8 +6,11 @@ interface Props {
     step?: number
     /** Suffixe affiché après la valeur (ex. « % ») */
     unit?: string
+    /** Repères aux deux bouts du curseur (« A » petit et grand par défaut : taille du texte) */
+    minLabel?: string
+    maxLabel?: string
 }
-const props = withDefaults(defineProps<Props>(), { step: 1, unit: '' })
+const props = withDefaults(defineProps<Props>(), { step: 1, unit: '', minLabel: 'A', maxLabel: 'A' })
 
 const model = defineModel<number>({ required: true })
 const id = useId()
@@ -21,7 +24,7 @@ const progress = computed(() => ((model.value - props.min) / (props.max - props.
             <output :for="id" class="body font-semibold text-violet">{{ model }} {{ unit }}</output>
         </div>
         <div class="flex items-center gap-3">
-            <span class="body text-gris-600" aria-hidden="true">A</span>
+            <span class="body text-gris-600" aria-hidden="true">{{ minLabel }}</span>
             <input
                 :id="id"
                 v-model.number="model"
@@ -33,7 +36,7 @@ const progress = computed(() => ((model.value - props.min) / (props.max - props.
                 class="h-2 flex-1 cursor-pointer appearance-none rounded-full accent-violet"
                 :style="{ background: `linear-gradient(to right, var(--color-violet) ${progress}%, var(--color-violet-100) ${progress}%)` }"
             >
-            <span class="text-xl font-bold text-prune" aria-hidden="true">A</span>
+            <span class="font-bold text-prune" :class="maxLabel === 'A' ? 'text-xl' : 'body'" aria-hidden="true">{{ maxLabel }}</span>
         </div>
     </div>
 </template>
