@@ -4,6 +4,8 @@ const route = useRoute()
 const numero = computed(() => Number(route.params.numero))
 
 definePageMeta({
+    // Comme la maquette : pas de barre d'onglets pendant le questionnaire
+    layout: 'demarrage',
     validate: route => ['1', '2', '3', '4'].includes(String(route.params.numero)),
 })
 useSeoMeta({ title: 'Simulateur d’aides · HelpMMI' })
@@ -24,6 +26,7 @@ const suivant = () => navigateTo(numero.value < TOTAL ? `/simulateur/etape/${num
 <template>
     <LayoutHeader title="Simulateur d’aides" :back-to="numero > 1 ? `/simulateur/etape/${numero - 1}` : '/'" />
     <FormSteps :current="numero" :total="TOTAL" />
+    <p class="body -mt-2 text-right text-gris-600">≈ {{ (TOTAL - numero + 1) * 30 }} s</p>
 
     <form class="flex flex-col gap-4" @submit.prevent="suivant">
         <SimulateurQuestion v-if="numero === 1" titre="Quelle est ta situation cette année ?" aide="4 questions rapides, aucune donnée n’est partagée.">
@@ -48,6 +51,11 @@ const suivant = () => navigateTo(numero.value < TOTAL ? `/simulateur/etape/${num
             <p class="body text-gris-600">Tes réponses restent sur ton téléphone.</p>
         </template>
 
-        <LayoutBaseButton type="submit" arrow :disabled="!repondu">{{ numero < TOTAL ? 'Continuer' : 'Voir mes aides' }}</LayoutBaseButton>
+        <div class="flex gap-2">
+            <NuxtLink v-if="numero > 1" :to="`/simulateur/etape/${numero - 1}`" class="flex flex-1 items-center justify-center rounded-l border border-gris-300 bg-white font-semibold text-violet no-underline hover:no-underline">Retour</NuxtLink>
+            <div class="flex-1">
+                <LayoutBaseButton type="submit" arrow :disabled="!repondu">{{ numero < TOTAL ? 'Continuer' : 'Voir mes aides' }}</LayoutBaseButton>
+            </div>
+        </div>
     </form>
 </template>
