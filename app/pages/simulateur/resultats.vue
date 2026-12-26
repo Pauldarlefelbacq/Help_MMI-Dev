@@ -1,26 +1,8 @@
 <script setup lang="ts">
 useSeoMeta({ title: 'Tes résultats · HelpMMI' })
 
-const { user } = useAuth()
-const { iuts, liste, categories } = useAides()
-const { reponses, effacer } = useSimulateur()
+const { aides: resultats, status, effacer } = useAidesPourMoi()
 
-const { data, status } = await useAsyncData(
-    'simulateur-resultats',
-    async () => {
-        const idIut = user.value?.idIut ?? (await iuts()).items[0]?.id
-        if (!idIut) return { aides: [], categories: [] }
-        const [cats, aides] = await Promise.all([categories(idIut), liste({ idIut })])
-        return { aides: aides.items, categories: cats }
-    },
-    { default: () => ({ aides: [], categories: [] }) },
-)
-
-const themes = computed(() => themesDesReponses(reponses.value))
-const resultats = computed(() => {
-    const ids = new Set(data.value.categories.filter(c => themes.value.some(t => estDuTheme(c.label, t))).map(c => c.id))
-    return data.value.aides.filter(a => ids.has(a.idCategorie))
-})
 const titre = computed(() => {
     const n = resultats.value.length
     return n > 1 ? `${n} aides à regarder pour toi` : `${n} aide à regarder pour toi`

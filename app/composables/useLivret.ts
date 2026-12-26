@@ -25,5 +25,6 @@ export function useLivret() {
   return {
     chapitres: () => useAsyncData('livret', () => contenus('livret'), { default: () => [] }),
     checklists: () => useAsyncData('checklists', () => contenus('check'), { default: () => [] }),
+    conseils: () => useAsyncData('conseils', () => contenus('conseil'), { default: () => [] }),
   }
 }
