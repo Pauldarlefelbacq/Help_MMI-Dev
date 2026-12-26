@@ -27,7 +27,7 @@ const suivant = () => navigateTo(numero.value < TOTAL ? `/simulateur/etape/${num
 
     <form class="flex flex-col gap-4" @submit.prevent="suivant">
         <SimulateurQuestion v-if="numero === 1" titre="Quelle est ta situation cette année ?" aide="4 questions rapides, aucune donnée n’est partagée.">
-            <FormRadioCard v-for="choix in SITUATIONS" :key="choix.value" v-model="reponses.situation" name="situation" v-bind="choix" />
+            <FormRadioCard v-for="choix in SITUATIONS_SIMULATEUR" :key="choix.value" v-model="reponses.situation" name="situation" v-bind="choix" />
         </SimulateurQuestion>
 
         <SimulateurQuestion v-else-if="numero === 2" titre="Où est-ce que tu vis cette année ?" aide="Ça nous aide à trouver les aides logement.">

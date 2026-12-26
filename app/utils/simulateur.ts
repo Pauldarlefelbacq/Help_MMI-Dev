@@ -13,7 +13,7 @@ export function reponsesVides(): ReponsesSimulateur {
   return { situation: '', logement: '', preoccupations: [], boursier: '', ressources: 650 }
 }
 
-export const SITUATIONS = [
+export const SITUATIONS_SIMULATEUR = [
   { value: 'initiale', label: 'Étudiant·e en formation initiale', description: 'Cours à temps plein' },
   { value: 'alternance', label: 'En alternance', description: 'Contrat d’apprentissage ou de pro' },
   { value: 'salarie', label: 'Étudiant·e salarié·e', description: 'Je travaille à côté de mes études' },
