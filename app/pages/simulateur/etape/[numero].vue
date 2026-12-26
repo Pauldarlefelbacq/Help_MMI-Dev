@@ -35,9 +35,7 @@ const suivant = () => navigateTo(numero.value < TOTAL ? `/simulateur/etape/${num
         </SimulateurQuestion>
 
         <SimulateurQuestion v-else-if="numero === 3" titre="Qu’est-ce qui te préoccupe en ce moment ?" aide="Plusieurs réponses possibles.">
-            <div class="flex flex-wrap gap-2">
-                <FormChip v-for="choix in PREOCCUPATIONS" :key="choix.value" v-model="reponses.preoccupations" name="preoccupations" v-bind="choix" />
-            </div>
+            <FormCheckRow v-for="choix in PREOCCUPATIONS" :key="choix.value" v-model="reponses.preoccupations" name="preoccupations" v-bind="choix" />
         </SimulateurQuestion>
 
         <template v-else>
