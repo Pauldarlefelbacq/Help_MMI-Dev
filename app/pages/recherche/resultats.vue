@@ -10,6 +10,9 @@ const q = computed(() => String(route.query.q ?? '').trim())
 const recherche = ref(q.value)
 watch(q, (valeur) => { recherche.value = valeur })
 
+const { ajouter } = useRecherchesRecentes()
+onMounted(() => watch(q, (valeur) => { if (valeur) ajouter(valeur) }, { immediate: true }))
+
 const { data, status } = await useAsyncData(
     'recherche-resultats',
     async () => {
@@ -29,6 +32,14 @@ const { data, status } = await useAsyncData(
 
 const themeDe = (idCategorie: number) => themeDeCategorie(data.value.categories.find(c => c.id === idCategorie)?.label)
 const total = computed(() => data.value.aides.length + data.value.contacts.length)
+
+// Filtres : les catégories présentes parmi les aides trouvées
+const filtre = ref(0)
+watch(q, () => { filtre.value = 0 })
+const filtres = computed(() => data.value.categories
+    .map(c => ({ id: c.id, label: c.label, nombre: data.value.aides.filter(a => a.idCategorie === c.id).length }))
+    .filter(c => c.nombre))
+const aidesAffichees = computed(() => filtre.value ? data.value.aides.filter(a => a.idCategorie === filtre.value) : data.value.aides)
 </script>
 
 <template>
@@ -43,12 +54,14 @@ const total = computed(() => data.value.aides.length + data.value.contacts.lengt
     <template v-else-if="total">
         <h2 class="text-base text-prune" role="status">{{ total }} résultat{{ total > 1 ? 's' : '' }} pour « {{ q }} »</h2>
 
+        <RechercheFiltres v-if="filtres.length > 1" v-model="filtre" :items="filtres" :total="data.aides.length" />
+
         <template v-if="data.aides.length">
             <h3 class="text-xs font-semibold uppercase text-gris-600">Aides</h3>
-            <AideCard v-for="aide in data.aides" :key="aide.id" :aide="aide" :theme="themeDe(aide.idCategorie)" />
+            <AideCard v-for="aide in aidesAffichees" :key="aide.id" :aide="aide" :theme="themeDe(aide.idCategorie)" />
         </template>
 
-        <template v-if="data.contacts.length">
+        <template v-if="!filtre && data.contacts.length">
             <h3 class="text-xs font-semibold uppercase text-gris-600">Contacts</h3>
             <ul class="rounded-l bg-white px-4 py-1 shadow-[0_4px_16px_rgba(48,36,65,0.06)]">
                 <ContactItem v-for="contact in data.contacts" :key="contact.id" :contact="contact" />

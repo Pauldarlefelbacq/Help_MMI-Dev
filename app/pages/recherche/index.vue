@@ -1,6 +1,9 @@
 <script setup lang="ts">
 useSeoMeta({ title: 'Recherche · HelpMMI' })
 
+const { recentes, effacer } = useRecherchesRecentes()
+const recentesLiens = computed(() => recentes.value.map(q => ({ label: q, to: `/recherche/resultats?q=${encodeURIComponent(q)}` })))
+
 const recherche = ref('')
 const frequentes = ['Bourse', 'APL', 'CVEC', 'Job', 'Santé', 'Permis', 'Erasmus', 'Resto']
     .map(q => ({ label: q, to: `/recherche/resultats?q=${encodeURIComponent(q)}` }))
@@ -12,6 +15,14 @@ const frequentes = ['Bourse', 'APL', 'CVEC', 'Job', 'Santé', 'Permis', 'Erasmus
         <h1 class="sr-only">Recherche</h1>
         <RechercheForm v-model="recherche" />
     </div>
+
+    <section v-if="recentes.length" class="flex flex-col gap-3" aria-labelledby="recentes">
+        <div class="flex items-center justify-between">
+            <h2 id="recentes" class="text-prune">Recherches récentes</h2>
+            <button type="button" class="body cursor-pointer font-semibold text-violet" @click="effacer">Effacer</button>
+        </div>
+        <RechercheChips :items="recentesLiens" />
+    </section>
 
     <section class="flex flex-col gap-3" aria-labelledby="frequentes">
         <h2 id="frequentes" class="text-prune">Idées de recherche</h2>
