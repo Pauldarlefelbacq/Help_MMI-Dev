@@ -27,6 +27,20 @@ const { data, status } = await useAsyncData(
     { default: () => ({ aides: [], contacts: [] }) },
 )
 
+// La check-list de l'IUT dont le titre correspond au thème, s'il y en a une
+const { data: listes } = await useLivret().checklists()
+const { estFait } = useProgression('checklists')
+const checklist = computed(() => {
+    for (const l of listes.value) {
+        const { titre, etapes } = decouperChecklist(l.text)
+        if (estDuTheme(titre, theme.slug)) {
+            const faites = etapes.filter(e => estFait(`${l.id}:${e}`)).length
+            return { id: l.id, titre, faites, total: etapes.length }
+        }
+    }
+    return undefined
+})
+
 const resume = computed(() => {
     const a = data.value.aides.length
     const c = data.value.contacts.length
@@ -46,6 +60,14 @@ const resume = computed(() => {
             </div>
         </div>
     </LayoutBaseBanner>
+
+    <LivretLinkItem
+        v-if="checklist"
+        :to="`/checklists/${checklist.id}`"
+        overline="Check-list"
+        :title="checklist.titre"
+        :subtitle="`${checklist.faites} / ${checklist.total} étapes`"
+    />
 
     <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger ce thème. Réessaie plus tard.</FormAlert>
