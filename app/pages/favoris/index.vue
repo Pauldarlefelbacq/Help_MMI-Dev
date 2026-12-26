@@ -31,7 +31,7 @@ async function onToggle(contenu: TextContent) {
 
     <FormAlert v-if="errorMessage">{{ errorMessage }}</FormAlert>
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger tes favoris. Réessaie plus tard.</FormAlert>
     <template v-else-if="data?.items.length">
         <p class="text-xs font-semibold uppercase text-gris-600">{{ data.total }} favori{{ data.total > 1 ? 's' : '' }}</p>

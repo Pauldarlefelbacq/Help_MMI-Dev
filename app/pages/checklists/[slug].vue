@@ -16,7 +16,7 @@ useSeoMeta({ title: () => `${contenu.value?.titre ?? 'Check-list'} · HelpMMI` }
 <template>
     <LayoutHeader title="Check-list" back-to="/checklists" />
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger cette check-list. Réessaie plus tard.</FormAlert>
     <LayoutBaseEmptyState v-else-if="!contenu" icon="/icons/menu/valider.svg" title="Check-list introuvable" />
     <template v-else>

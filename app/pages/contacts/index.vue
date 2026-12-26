@@ -76,7 +76,7 @@ const points = computed(() => contactsVersPoints(visibles.value))
         </button>
     </div>
 
-    <p v-if="status === 'pending' && !data.contacts.length" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending' && !data.contacts.length" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger les contacts. Réessaie plus tard.</FormAlert>
 
     <!-- Vue carte : le même composant que sur la fiche, avec tous les contacts filtrés -->
