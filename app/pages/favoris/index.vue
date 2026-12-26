@@ -29,6 +29,8 @@ async function onToggle(contenu: TextContent) {
     <LayoutHeader title="Mes favoris" back-to="/profil" />
     <p class="body -mt-2 text-gris-600">Tout ce qui compte pour toi, au même endroit.</p>
 
+    <NuxtLink to="/favoris/livret" class="body no-underline hover:underline">Mes chapitres du livret</NuxtLink>
+
     <FormAlert v-if="errorMessage">{{ errorMessage }}</FormAlert>
 
     <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
