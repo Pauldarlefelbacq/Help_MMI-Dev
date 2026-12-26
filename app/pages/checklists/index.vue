@@ -14,7 +14,7 @@ const resumes = computed(() => listes.value.map((liste) => {
 <template>
     <LayoutHeader title="Mes check-lists" back-to="/livret" />
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger les check-lists. Réessaie plus tard.</FormAlert>
     <LayoutBaseEmptyState v-else-if="!resumes.length" icon="/icons/menu/valider.svg" title="Aucune check-list" text="Ton IUT n’en a pas encore publié." />
     <template v-else>

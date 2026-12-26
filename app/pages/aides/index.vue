@@ -46,7 +46,7 @@ const nomCategorie = (id: number) => cats.value.find(c => c.id === id)?.label
     </div>
 
     <FormAlert v-if="erreurIuts || status === 'error'">Impossible de charger les aides. Réessaie plus tard.</FormAlert>
-    <p v-else-if="status === 'pending' && !data" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-else-if="status === 'pending' && !data" />
     <template v-else-if="data?.items.length">
         <p class="text-xs font-semibold uppercase text-gris-600">{{ data.total }} aide{{ data.total > 1 ? 's' : '' }}</p>
         <AideCard v-for="aide in data.items" :key="aide.id" :aide="aide" :categorie="nomCategorie(aide.idCategorie)" :theme="themeDeCategorie(nomCategorie(aide.idCategorie))" />

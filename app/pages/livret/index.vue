@@ -27,7 +27,7 @@ const lus = computed(() => chapitres.value.filter(c => estFait(String(c.id))).le
         </template>
     </LayoutBaseBanner>
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger le livret. Réessaie plus tard.</FormAlert>
     <LayoutBaseEmptyState v-else-if="!chapitres.length" icon="/icons/livret.svg" title="Le livret arrive" text="Ton IUT n’a pas encore publié de chapitre." />
     <template v-else>

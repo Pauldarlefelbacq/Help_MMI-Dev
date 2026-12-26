@@ -19,7 +19,7 @@ async function terminer() {
 <template>
     <LayoutHeader :title="`Chapitre ${numero}`" back-to="/livret" />
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger ce chapitre. Réessaie plus tard.</FormAlert>
     <LayoutBaseEmptyState v-else-if="!contenu" icon="/icons/livret.svg" title="Chapitre introuvable" />
     <article v-else class="flex flex-col gap-3">

@@ -47,7 +47,7 @@ const resume = computed(() => {
         </div>
     </LayoutBaseBanner>
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
     <FormAlert v-else-if="status === 'error'">Impossible de charger ce thème. Réessaie plus tard.</FormAlert>
     <template v-else-if="data.aides.length || data.contacts.length">
         <section v-if="data.aides.length" class="flex flex-col gap-3" aria-labelledby="aides">

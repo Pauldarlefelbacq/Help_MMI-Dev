@@ -68,7 +68,7 @@ async function partager() {
     </header>
     <p v-if="partageMessage" class="body -mt-2 text-right text-mint-strong" role="status">{{ partageMessage }}</p>
 
-    <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+    <LayoutBaseSkeleton v-if="status === 'pending'" />
 
     <template v-else-if="contact">
         <CarteMap :points="points" show-labels :label="`Plan : ${contact.service}`" class="h-[170px]" />

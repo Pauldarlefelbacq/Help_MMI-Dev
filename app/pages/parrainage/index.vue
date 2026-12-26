@@ -59,7 +59,7 @@ async function onAccept(id: number) {
     <section v-if="user" class="flex flex-col gap-3" aria-labelledby="mes-parrainages">
         <h2 id="mes-parrainages" class="text-prune">Mes parrainages</h2>
         <FormAlert v-if="errorMessage">{{ errorMessage }}</FormAlert>
-        <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+        <LayoutBaseSkeleton v-if="status === 'pending'" />
         <FormAlert v-else-if="status === 'error'">Impossible de charger tes parrainages. Réessaie plus tard.</FormAlert>
         <ul v-else-if="mesParrainages?.length" class="flex flex-col rounded-l bg-white px-[14px] py-1 shadow-[0_4px_16px_rgba(48,36,65,0.06)]">
             <ParrainageRequestItem

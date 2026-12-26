@@ -29,7 +29,7 @@ async function recommencer() {
     </LayoutBaseBanner>
 
     <ClientOnly>
-        <p v-if="status === 'pending'" class="body text-gris-600">Chargement…</p>
+        <LayoutBaseSkeleton v-if="status === 'pending'" />
         <FormAlert v-else-if="status === 'error'">Impossible de charger les aides. Réessaie plus tard.</FormAlert>
         <template v-else-if="resultats.length">
             <AideCard v-for="aide in resultats" :key="aide.id" :aide="aide" :theme="themeDe(aide.idCategorie)" />
